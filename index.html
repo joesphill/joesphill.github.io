@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Starter website for GitHub Pages — simple, responsive, and accessible." />
+  <title>My GitHub Pages Site</title>
+
+  <!-- Link to stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Social / theme color -->
+  <meta name="theme-color" content="#0b5fff" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <a class="brand" href="/">MySite</a>
+      <nav class="main-nav" role="navigation" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" aria-label="Toggle color theme" id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Hello — I build things on the web</h1>
+      <p class="lead">A simple starter template for GitHub Pages. Responsive, accessible, and easy to customize.</p>
+      <p class="cta-row">
+        <a class="btn" href="#projects">See projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </p>
+    </section>
+
+    <section id="about" class="card" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>I’m a developer/designer exploring web projects, open source, and environmental storytelling. Use this template to kick off your portfolio or project site.</p>
+      <ul>
+        <li>Easy to edit HTML + CSS</li>
+        <li>Accessible markup</li>
+        <li>Mobile-first responsive layout</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="cards-grid" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <article class="card project">
+        <h3>Project One</h3>
+        <p>Short project description. Add links and screenshots here.</p>
+        <p><a href="#">View project →</a></p>
+      </article>
+
+      <article class="card project">
+        <h3>Project Two</h3>
+        <p>Short project description. Replace with your own content.</p>
+        <p><a href="#">View project →</a></p>
+      </article>
+    </section>
+
+    <section id="contact" class="card" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Want to work together? Reach me at <a href="mailto:you@example.com">you@example.com</a> or follow me on <a href="#">GitHub</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© <span id="year"></span> MySite · Built with ❤️ and GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script>
+    // small interactive niceties: year auto fill + theme toggle (no build tools)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+
+    if (saved === 'dark') root.classList.add('dark');
+
+    toggle.addEventListener('click', () => {
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      toggle.textContent = isDark ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>
